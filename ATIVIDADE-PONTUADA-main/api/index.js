@@ -16,6 +16,14 @@ const Usuarios = sequelize.define('Usuarios', {
     telefone: { type: DataTypes.STRING, allowNull: false }
 })
 
+// TABELA DE CLIENTES. (NOVO)
+const Clientes = sequelize.define('Clientes', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    email: { type: DataTypes.STRING, allowNull: false },
+    cpf: { type: DataTypes.STRING(14), allowNull: false, unique: true },
+    endereco: { type: DataTypes.STRING, allowNull: false }
+})
+
 // CONFIGURAÇÕES PARA RODAR A API.
 const api = express()
 api.use(cors())
@@ -27,7 +35,7 @@ api.post('/usuarios', async (req, res) => {
     try {
         const { nome, email, telefone } = req.body
         await Usuarios.create({ nome, email, telefone })
-        res.status(201).json({ mensagem: 'Usuário cadastrado com sucessso!' })
+        res.status(201).json({ mensagem: 'Usuário cadastrado com sucesso!' })
     } catch (erro) {
         res.status(400).json({ mensagem: 'Erro ao cadastrar usuário.' })
     }
@@ -43,7 +51,28 @@ api.get('/usuarios', async (req, res) => {
     }
 })
 
-// INICIARNDO O SERVIDOR E CONECTANDO AO BANCO DE DADOS.
+// CADASTRAR UM NOVO CLIENTE. (NOVO)
+api.post('/clientes', async (req, res) => {
+    try {
+        const { nome, email, cpf, endereco } = req.body
+        await Clientes.create({ nome, email, cpf, endereco })
+        res.status(201).json({ mensagem: 'Cliente cadastrado com sucesso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar cliente.' })
+    }
+})
+
+// CONSULTAR TODOS OS CLIENTES. (NOVO)
+api.get('/clientes', async (req, res) => {
+    try {
+        const todosOsClientes = await Clientes.findAll()
+        res.json(todosOsClientes)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar clientes.' })
+    }
+})
+
+// INICIANDO O SERVIDOR E CONECTANDO AO BANCO DE DADOS.
 sequelize.sync().then(() => {
     api.listen(port, () => {
         console.log(`Servidor rodando em http://localhost:${port}`)
