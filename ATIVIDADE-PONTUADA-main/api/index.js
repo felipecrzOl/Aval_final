@@ -16,6 +16,13 @@ const Usuarios = sequelize.define('Usuarios', {
     telefone: { type: DataTypes.STRING, allowNull: false }
 })
 
+const Produtos = sequelize.define('Produtos', {
+    nomeProduto: {type: DataTypes.STRING, allowNull: false},
+    quantidade: {type: DataTypes.DECIMAL, allowNull: false},
+    preco: {type: DataTypes.DECIMAL, allowNull: false},
+    lote: {type: DataTypes.STRING,allowNull:false}
+})
+
 // CONFIGURAÇÕES PARA RODAR A API.
 const api = express()
 api.use(cors())
@@ -33,8 +40,27 @@ api.post('/usuarios', async (req, res) => {
     }
 })
 
+api.post('/produtos', async (req,res)=> {
+    try{
+        const {nomeProduto,quantidade,preco,lote} = req.body
+        await Produtos.create({nomeProduto,quantidade,preco,lote})
+        res.status(201).json({mensagem: 'Produto cadastrado com sucesso!'})
+    }catch (erro) {
+        res.status(400).json({mensagem: 'Erro ao cadastrar produto.'})
+    }
+} )
+
 // CONSULTAR TODOS OS USUÁRIOS NO BANCO DE DADOS.
 api.get('/usuarios', async (req, res) => {
+    try {
+        const todosOsUsuarios = await Usuarios.findAll()
+        res.json(todosOsUsuarios)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' })
+    }
+})
+
+api.get('/produtos', async (req, res) => {
     try {
         const todosOsUsuarios = await Usuarios.findAll()
         res.json(todosOsUsuarios)
