@@ -42,7 +42,7 @@ export default function CadastrarProduto() {
           autoComplete='name'
           id='nome'
           onChange={event => setNomeProduto(event.target.value)}
-          placeholder='Ex.: Ana Silva'
+          placeholder='Ex.: pimenta'
           required
           value={nomeProduto}
         />

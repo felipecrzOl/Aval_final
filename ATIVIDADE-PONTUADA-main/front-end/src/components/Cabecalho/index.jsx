@@ -10,6 +10,8 @@ export default function Cabecalho() {
           <NavLink to='/lista-usuarios'>Usuários</NavLink>
           <NavLink to='/cadastrar'>Cadastrar</NavLink>
           <NavLink to='/produtos'>Produtos</NavLink>
+          <NavLink to='/lista-produtos'>Lista Produto</NavLink>
+          <NavLink to='/clientes'>Clientes</NavLink>
         </nav>
       </header>
     </div>
